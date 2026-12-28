@@ -1,0 +1,302 @@
+:root {
+  --red: #b62f21;
+  --ink: #223931;
+  --paper: #faf6ea;
+  color: var(--ink);
+  background: var(--paper);
+}
+main {
+  max-width: 1150px;
+  margin: auto;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    16px/1.85 "Noto Sans JP",
+    sans-serif;
+  margin: 0;
+  background: radial-gradient(#a4804c24 0.7px, transparent 0.9px) 0 0/5px 5px;
+  min-height: 100vh;
+}
+main {
+  padding: 0 30px;
+}
+h1,
+h2,
+.brand,
+.eyebrow {
+  font-family: "Noto Serif JP", serif;
+}
+header,
+nav,
+.bar,
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+header,
+footer {
+  padding: 24px 0;
+  border-bottom: 1px solid #c6bfa9;
+  justify-content: space-between;
+}
+nav {
+  gap: 30px;
+  font-size: 15px;
+}
+.brand {
+  font-weight: bold;
+  font-size: 21px;
+  letter-spacing: 0.1em;
+}
+b {
+  color: white;
+  background: var(--red);
+  border-radius: 50%;
+  width: 40px;
+  text-align: center;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover,
+.link {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.hero,
+.editor {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 4vw;
+  padding: 70px 0;
+}
+.hero section {
+  padding-left: 4%;
+}
+.eyebrow,
+h1 span,
+[role="alert"] {
+  color: var(--red);
+}
+h1 {
+  font-size: clamp(34px, 4.65vw, 64px);
+  font-weight: 400;
+  line-height: 1.45;
+  margin: 24px 0;
+}
+.hero p {
+  margin: 24px 0;
+  line-height: 2;
+}
+aside {
+  position: relative;
+  padding: 20px;
+}
+aside canvas {
+  transform: rotate(7deg);
+  max-width: 320px;
+  outline: 1px solid #d1a45b;
+  outline-offset: -10px;
+}
+aside:after {
+  content: "未";
+  position: absolute;
+  right: 8%;
+  top: 2%;
+  font: 54px "Noto Serif JP";
+  border: 3px double var(--red);
+  color: var(--red);
+  border-radius: 50%;
+  width: 84px;
+  height: 84px;
+  text-align: center;
+  transform: rotate(-14deg);
+  background: var(--paper);
+}
+canvas {
+  display: block;
+  width: 100%;
+  max-width: 410px;
+  margin: 0 auto 24px;
+  box-shadow: 0 12px 38px #442a1229;
+  background: white;
+}
+.drag {
+  touch-action: none;
+  cursor: move;
+}
+.preview {
+  text-align: center;
+  min-width: 0;
+}
+.editor {
+  align-items: start;
+  padding: 16px 0;
+}
+.editor .preview {
+  position: sticky;
+  top: 16px;
+}
+section {
+  min-width: 0;
+}
+button,
+.primary,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  background: #fffdf7;
+  border: 1px solid #b6b3a6;
+  border-radius: 7px;
+  padding: 8px 14px;
+  max-width: 100%;
+  margin: 4px 4px 4px 0;
+}
+button,
+.primary,
+select {
+  cursor: pointer;
+}
+button:hover,
+button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.primary {
+  display: inline-block;
+  background: var(--red);
+  color: white;
+  border: 0;
+  padding: 15px 24px;
+  margin-right: 16px;
+}
+textarea,
+label {
+  display: block;
+  margin-top: 12px;
+}
+textarea {
+  width: 100%;
+}
+input[type="color"],
+input[type="range"] {
+  padding: 0;
+  vertical-align: middle;
+  width: 65%;
+  margin-left: 10px;
+}
+input[type="color"] {
+  width: 50px;
+}
+footer {
+  border-top: 1px solid #c6bfa9;
+  font-size: 13px;
+}
+.bar {
+  gap: 5px;
+  margin-top: 15px;
+}
+@media (max-width: 760px) {
+  main {
+    padding: 0 17px;
+  }
+  header {
+    padding: 14px 0;
+    gap: 8px;
+  }
+  nav {
+    gap: 19px;
+    font-size: 14px;
+  }
+  .hero,
+  .editor {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 0;
+  }
+  .hero section {
+    padding: 0;
+  }
+  .hero p {
+    font-size: 14px;
+    margin: 15px 0;
+  }
+  h1 {
+    font-size: 9vw;
+    margin: 15px 0;
+  }
+  aside {
+    width: 85%;
+  }
+  .editor .preview {
+    position: static;
+    width: 100%;
+  }
+  .editor canvas {
+    max-height: 50vh;
+    width: auto;
+    max-width: 100%;
+  }
+  .primary {
+    padding: 12px;
+    margin-right: 8px;
+  }
+  .editor section {
+    width: 100%;
+  }
+}
+article {
+  max-width: 720px;
+  margin: 48px auto;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  aside:after {
+    font-size: 36px;
+    right: -2%;
+    width: 58px;
+    height: 58px;
+  }
+  aside {
+    margin-top: 12px;
+  }
+}
+:focus-visible {
+  outline: 3px solid #317078;
+  outline-offset: 3px;
+}
+.hero details {
+  font-size: 14px;
+  cursor: pointer;
+}
+fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+.zoom {
+  overflow: auto;
+  height: 58vh;
+  margin-bottom: 14px;
+}
+.zoom canvas {
+  width: 185%;
+  max-width: none;
+  max-height: none;
+  touch-action: pan-y pan-x;
+}

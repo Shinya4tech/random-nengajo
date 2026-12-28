@@ -73,3 +73,10 @@ JST。イベント担当の成人責任者・安全体制・Cloudflare権限を�
 | 問題報告 | 該当表示を停止、責任者が専門対応、他カードへ差替えなし |
 | CDNキャッシュ漏えい | 個別API停止、該当キャッシュ排除、漏えい確認 |
 | 予算/負荷超過 | 新規受付停止、API保護、静的告知 |
+
+## ローカル実装の管理手順（実データ禁止）
+全操作はリポジトリ直下で npm run admin -- に続ける。対象はlocal固定。status の clock はUTC epochミリ秒、counts は状態別件数と最古の登録時刻。進行は README の順。clock cutoff / seal / delivery / archive / results / end はそれぞれ23時、23時20分、元旦、2日、7日、8日のJST日付境界（最初の2つは12月31日）。時刻変更、import、assign、exhibit、reconcile、stop、pause、resume は末尾に --apply がなければ実行しない。
+1. export はD1で全件固定し500件単位で .local/metadata.jsonl に書き出す。fixture は合成判定のみを .local/results.jsonl に上書きする。両ファイルを共有しない。import で異常行があれば全件保留し再取得。問題なければ import --apply、statusで件数と監査を確認。150件単位で反映し、中断時は同じファイルから再実行する。エラー/タイムアウトは新規exportから再試行、3回でdlq。未完了は対象外。
+2. stop は新規受付を止める（不可逆）。reconcile は実時計で1時間以上前のstagingを確認し、適用時は未確定の孤児だけを回収。処理中に停止した場合はDBとオブジェクトを再照合するまで配達しない。
+3. assign は対象確認、適用で固定・割当・検証。異常終了したらstatusを確認し同じコマンドで再開。未READYなら遅延、0・1人なら配達なし。pause は配達と展示を停止。原因解消後のみresume。通報で当該作品を停止して差し替えない。
+4. 展示後は掲載撤回と通報を確認。clock end --apply 後、deletion-plan でローカルの名前空間と件数だけ確認。削除コマンドなし。再演習には npm run rehearse を使う。

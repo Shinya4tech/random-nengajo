@@ -1,0 +1,34 @@
+{
+  "name": "nenga",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && node ops/local.ts",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src ops tests",
+    "test": "node --test --test-concurrency=2 tests/*.test.ts",
+    "admin": "node ops/admin.ts local",
+    "browser": "node tests/browser.ts",
+    "rehearse": "node tests/rehearse.ts",
+    "load": "node tests/load.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261223.1",
+    "@fontsource/noto-sans-jp": "6.0.0",
+    "@fontsource/noto-serif-jp": "6.0.0",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "miniflare": "5.20261217.1",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.77.0",
+    "vite": "8.4.6"
+  }
+}
